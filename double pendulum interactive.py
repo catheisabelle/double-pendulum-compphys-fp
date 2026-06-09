@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 from scipy.integrate import solve_ivp
-import os, sys, subprocess, shutil
+import os, sys, subprocess, shutil, tempfile
 
 # Physics constants and parameters
 G = 9.81
@@ -225,7 +225,7 @@ def draw_preview(canvas, m1, m2, L1, L2):
                         fill=False, lw=0.4, alpha=0.12, linestyle="--")
     ax.add_patch(reach)
 
-    tmp = "/tmp/_dp_preview.png"
+    tmp = os.path.join(tempfile.gettempdir(), "_dp_preview.png")
     fig.savefig(tmp, dpi=90, bbox_inches="tight", facecolor="#0a0a14")
     plt.close(fig)
 
@@ -235,16 +235,16 @@ def draw_preview(canvas, m1, m2, L1, L2):
 
 
 # GUI color scheme and fonts
-BG      = "#0d0d1a"
-PANEL   = "#12122a"
-ACCENT  = "#00d4ff"
-BTN     = "#1a3a6a"
-BTN_HOV = "#0080bb"
-TEXT    = "#e8e8f0"
-BTN_TEXT = "#0b3d91"
-SUBTLE  = "#6a6a8a"
-RED     = "#ff4444"
-GREEN   = "#00cc66"
+BG      = "#11151f"
+PANEL   = "#1b2233"
+ACCENT  = "#73c6b6"
+BTN     = "#3c5f73"
+BTN_HOV = "#5d8ea5"
+TEXT    = "#e5e8f1"
+BTN_TEXT = "#f3f7fb"
+SUBTLE  = "#9aa3b7"
+RED     = "#ff6b6b"
+GREEN   = "#70d7a7"
 
 FONT_TITLE  = ("Courier New", 22, "bold")
 FONT_LABEL  = ("Courier New", 11)
@@ -298,7 +298,11 @@ class App(tk.Tk):
         tk.Label(right, text="PREVIEW", font=FONT_SMALL,
                  fg=SUBTLE, bg=PANEL).pack(pady=(6, 0))
         self._preview_lbl = tk.Label(right, bg=PANEL)
-        self._preview_lbl.pack(padx=6, pady=6)
+        self._preview_lbl.pack(padx=6, pady=(6, 2))
+        tk.Label(right,
+                 text="Preview shows the first 3 seconds of the animation",
+                 font=FONT_SMALL, fg=TEXT, bg=PANEL, wraplength=260,
+                 justify="center").pack(padx=8, pady=(0, 10))
 
         # Sliders and parameter labels
         tk.Label(left, text="PARAMETERS", font=FONT_SMALL,
